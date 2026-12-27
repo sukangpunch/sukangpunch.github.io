@@ -13,7 +13,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,20px)}.in{max-width:1160px;
 h1{font-size:clamp(40px,6vw,60px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}h2{font-size:clamp(28px,4vw,42px);line-height:1.28;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}h3{font-size:20px;line-height:1.45;margin:0 0 6px}
 .lead{font-size:18px;color:var(--mute);max-width:42em;margin-bottom:36px}.note{font-size:14px;line-height:1.65;color:var(--mute)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 40%;min-height:min(780px,94vh);padding:0}.hero>div{padding:56px max(5vw,20px);align-self:center;max-width:800px;justify-self:end;width:100%}.hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.hero .say{font-size:22px;line-height:1.5;margin-bottom:28px}dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:7px 12px;margin:0 0 32px;font-size:16px}dt{color:var(--mute)}dd{margin:0}
+.try{margin:0 0 28px}.try a{display:inline-block;background:var(--p);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:11px 18px}.try span{display:block;font-size:14px;color:var(--mute);margin-top:7px}.hero .say{font-size:22px;line-height:1.5;margin-bottom:28px}dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:7px 12px;margin:0 0 32px;font-size:16px}dt{color:var(--mute)}dd{margin:0}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:2px solid var(--ink);padding-top:18px}.nums b{display:block;font-size:clamp(22px,2.1vw,28px);line-height:1.2;color:var(--p);white-space:nowrap}.nums span{font-size:14px;line-height:1.5;display:block;color:var(--mute);margin-top:5px}
 nav{position:sticky;top:0;z-index:5;background:#fff;border-block:1px solid var(--line);overflow-x:auto;scrollbar-width:none}nav div{display:flex;gap:26px;max-width:1160px;margin:auto;padding:0 20px;width:max-content;min-width:min(100%,1160px)}nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:12px 0}nav a:hover{color:var(--p)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
@@ -33,7 +33,7 @@ footer{background:var(--ink);color:#fff}footer a{color:#d9cbff}footer .links{dis
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.go .bar i{animation:none}#sort img,#rec figure{transition:none}}
 </style></head><body>
 <header class="hero"><div>
-<h1>이지 셀렉</h1><p class="say">웨딩 사진 수천 장을 컨셉별 폴더로 나눠 주고, 부부가 함께 고르게 돕는 서비스입니다.</p>
+<h1>이지 셀렉</h1><p class="say">웨딩 사진 수천 장을 컨셉별 폴더로 나눠 주고, 부부가 함께 고르게 돕는 서비스입니다.</p><p class="try"><a href="https://sukangpunch.github.io/easyselect-demo/">샘플 사진으로 직접 써 보기</a><span>서버는 내렸지만 폴더 정리, 별점, 셀렉까지 해 볼 수 있습니다.</span></p>
 <dl><dt>만든 사람</dt><dd><b>강형준</b>, 백엔드 개발자</dd><dt>맡은 일</dt><dd>팀장, AI 분석 파이프라인과 서버 개발, 인프라 작업</dd><dt>팀</dt><dd>3명, AI·SW마에스트로 17기</dd><dt>현재 상태</dt><dd>서버 비용 문제로 운영을 종료해, 이 페이지로 동작을 보여 드립니다.</dd></dl>
 <div class="nums"><div><b>5분 29초</b><span>끝나지 않던 7,189장 업로드와 폴더 생성</span></div><div><b>11,500 → 30번</b><span>갤러리 10개 동시 업로드 시험에서 새로 연 DB 연결</span></div><div><b>12.7% → 약 1%</b><span>다른 컨셉 폴더에 섞여 옮겨야 하는 사진</span></div></div>
 </div><img src="img/cover.jpg" alt="흰 스튜디오에 선 신랑과 신부, 샘플 웨딩 사진"></header>
@@ -72,7 +72,7 @@ footer{background:var(--ink);color:#fff}footer a{color:#d9cbff}footer .links{dis
 <div class="three" style="margin-top:44px"><div class="why"><h3>화질, 미학 모델은 뒤로 미루는 데만</h3><p>실제로 고른 사진과 비교하니, 연달아 찍은 비슷한 사진 중 무엇을 고를지는 두 모델의 점수로 52~53%만 맞았습니다. 무작위와 같은 수준이라, 점수가 아주 낮은 장면을 뒤로 미루는 데만 씁니다.</p></div><div class="why"><h3>눈과 웃음을 재는 모델은 직접 학습</h3><p>기존 얼굴 모델은 옆얼굴의 웃음을 거의 읽지 못했습니다. DINOv3에 LoRA를 붙여 학습하니, 웃는 옆얼굴을 알아보는 비율이 13%에서 77%로 올랐습니다. 이 값으로 비슷한 사진 중 대표를 고릅니다.</p></div><div class="why"><h3>다시 추천하면 새 사진이 53~70%</h3><p>전에는 다시 추천받아도 거의 같은 사진이 나왔습니다. 1점 사진은 빼고, 4~5점과 닮은 사진은 올리고, 이미 보여 준 사진은 점수를 낮췄습니다. 1점 사진은 다시 나오지 않았습니다.</p></div></div>
 <p class="note" style="margin-top:24px">모델 점수는 갤러리 3곳, 옆얼굴은 학습에 쓰지 않은 갤러리 1곳의 웃는 옆얼굴 196개, 다시 추천한 결과는 개발 서버에서 확인했습니다. 바꾼 추천이 부부의 선택을 더 잘 맞히는지는 아직 확인하지 못했습니다.</p></div></section>
 </main>
-<footer><div class="in"><h2>코드와 설계 문서</h2><div class="links"><a href="https://github.com/organic-agent/organic-agent-server">서버 저장소</a><a href="https://github.com/organic-agent/organic-agent-ai">AI 저장소</a><a href="https://github.com/organic-agent/organic-agent-infra">인프라 저장소</a><a href="https://sukangpunch.github.io/erd/easyselect/">ERD</a><a href="https://sukangpunch.github.io/">강형준 포트폴리오</a></div></div></footer>
+<footer><div class="in"><h2>코드와 설계 문서</h2><div class="links"><a href="https://sukangpunch.github.io/easyselect-demo/">체험판</a><a href="https://github.com/organic-agent/organic-agent-server">서버 저장소</a><a href="https://github.com/organic-agent/organic-agent-ai">AI 저장소</a><a href="https://github.com/organic-agent/organic-agent-infra">인프라 저장소</a><a href="https://sukangpunch.github.io/erd/easyselect/">ERD</a><a href="https://sukangpunch.github.io/">강형준 포트폴리오</a></div></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

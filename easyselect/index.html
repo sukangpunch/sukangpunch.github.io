@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}video{display:block;wi
 <dt>로그인</dt><dd>구글, 카카오 로그인 개발</dd>
 <dt>인프라</dt><dd>AI 분석 서버, GPU 서버, 사진 저장소를 Terraform으로 구성하고, 분석이 실패하면 디스코드로 알리게 함</dd></dl></section>
 <section class="case" id="flow"><h2>사진을 올리면 폴더가 만들어지기까지</h2>
-<figure><div class="wide" tabindex="0"><img src="img/pipeline.png" width="1920" height="1060" loading="lazy" alt="AI 컨셉 분류 파이프라인. 사진을 S3에 올리면 Lambda가 DINOv3로 분석하고, 결과를 SQS에 모아 DB에 저장한다. 이어서 분류 Lambda와 Claude가 배경별로 나눠 폴더를 만든다"></div><figcaption>파란 선은 사진과 분석 결과가 흐르는 길, 회색 선은 서버가 보내는 요청입니다.</figcaption></figure></section>
+<figure><div class="wide" tabindex="0"><img src="img/pipeline.png" width="1920" height="1060" loading="lazy" alt="AI 컨셉 분류 파이프라인. 사진을 S3에 올리면 Lambda가 DINOv3로 분석하고, 결과를 SQS에 모아 DB에 저장한다. 저장이 끝나면 분류 Lambda와 Claude가 바로 배경별 폴더를 만든다. 추천에 쓸 점수는 GPU에서 따로 계산한다"></div><figcaption>임베딩이 끝나면 점수를 기다리지 않고 바로 폴더를 만듭니다. 추천에 쓸 점수는 GPU에서 따로 계산합니다.</figcaption></figure></section>
 <section class="case" id="folder"><h2>폴더에 잘못 섞인 사진을 <span style="white-space:nowrap">12.7%에서</span> 약 1%로 줄였습니다</h2>
 <dl><dt>문제</dt><dd>사진을 배경별 폴더로 나누려고 이미지 모델 DINOv3로 닮은 사진끼리 묶었습니다. 그런데 배경보다 사람과 포즈를 크게 봐서, 배경이 다른 사진이 자꾸 섞였습니다.</dd><dt>한 일</dt><dd>배경을 바꾸는 동안에는 촬영이 멈춥니다. 그래서 촬영 시각이 벌어진 곳에서 사진을 자르고, LLM인 Claude가 배경이 같은 묶음끼리 합치게 했습니다. 정답을 만든 갤러리 3곳에서 설정을 비교해 자르는 간격을 5분에서 1분으로 줄이고, 배경만 보고 합치도록 지시를 고쳤습니다.</dd><dt>결과</dt><dd>간격과 지시를 고친 뒤, 다른 폴더로 옮겨야 하는 사진이 12.7%에서 약 1%로 줄었습니다.</dd></dl>
 <figure><div class="lab"><div class="pill" id="fmode" role="group" aria-label="보기"><button data-v="0">시각으로 자르기</button><button data-v="1">Claude가 합쳐서 폴더로</button></div><div class="cuts" id="cuts"></div>

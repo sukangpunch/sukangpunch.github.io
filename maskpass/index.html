@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마패, 강형준 포트폴리오</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="얼굴 인증 컨퍼런스 입장 서비스 마패. 끊긴 연결, 후처리, 참석자 수 개선">
+<meta property="og:title" content="마패, 강형준 포트폴리오"><meta property="og:description" content="얼굴 인증 컨퍼런스 입장 서비스 마패. 끊긴 연결, 후처리, 참석자 수 개선"><meta property="og:type" content="website"><meta property="og:url" content="https://sukangpunch.github.io/maskpass/"><meta property="og:image" content="https://sukangpunch.github.io/easyselect/img/demo.jpg">
+<script data-goatcounter="https://kanghj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--text:#323232;--sub:#5f5f5f;--line:rgba(26,26,26,.15)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.75 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,p,dl,dd,figure,ol{margin:0;padding:0}ol{list-style:none}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #907ac4;outline-offset:3px}
+.wrap{width:min(1040px,100% - 2*max(5vw,20px));margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;height:76px;font-size:15.5px}.top a{padding:10px 0;text-decoration:none}.top a:hover{text-decoration:underline}
+.hi{padding:52px 0 56px}h1{font-size:clamp(40px,5vw,62px);line-height:1.15;letter-spacing:-.045em;color:var(--ink)}.hi p{margin-top:18px;font-size:20px;line-height:1.7}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;margin-top:30px;font-size:16px;line-height:1.6}.facts dt{color:var(--sub)}.facts dd{color:var(--ink)}
+.case{border-top:2px solid var(--ink);padding:60px 0 72px}h2{font-size:clamp(26px,3.1vw,36px);line-height:1.34;letter-spacing:-.04em;color:var(--ink);font-weight:700;max-width:22em;text-wrap:balance}
+.case dl{display:grid;grid-template-columns:5.2em minmax(0,40em);gap:18px 20px;margin-top:30px}.case dt{font-weight:650;color:var(--ink)}
+.bars{display:grid;gap:12px;margin-top:40px;max-width:800px}.bars p{font-size:16px;color:var(--ink);font-weight:650}.bars div+p{margin-top:16px}.bars div{display:grid;grid-template-columns:6em minmax(0,1fr) 5.2em;gap:14px;align-items:center;font-size:15.5px;line-height:1.4}.bars i{display:block;height:22px;width:var(--w);min-width:2px;background:#c9c9c9}.bars b{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.bars .on i{background:var(--ink)}
+figcaption{font-size:14.5px;line-height:1.6;color:var(--sub);margin-top:16px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:40px}.flow li{position:relative;border:1.5px solid var(--ink);border-radius:6px;padding:16px;font-size:15.5px;line-height:1.5}.flow b{display:block;color:var(--ink)}.flow li+li::before{content:"→";position:absolute;left:-41px;width:40px;top:50%;translate:0 -50%;text-align:center;font-size:20px;color:var(--ink)}
+footer{background:var(--ink);color:#fff;padding:44px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px}footer a{padding:6px 0}
+@media(max-width:700px){body{font-size:16.5px}.hi{padding:28px 0 44px}.hi p{font-size:18px}.case{padding:44px 0 52px}.case dl{grid-template-columns:minmax(0,1fr);gap:4px}.case dd+dt{margin-top:16px}.flow{grid-template-columns:minmax(0,1fr);gap:34px}.flow li+li::before{content:"↓";left:0;width:100%;top:-18px}.bars div{grid-template-columns:5.4em minmax(0,1fr) 3.6em;gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="wrap"><div class="top"><a href="../">← 강형준 포트폴리오</a></div>
+<div class="hi"><h1>마패</h1><p>얼굴 인증으로 컨퍼런스에 입장하고, 참석자 수를 실시간으로 보여 주는 서비스입니다.</p>
+<dl class="facts"><dt>기간</dt><dd>2025.02 ~ 2025.04 팀 프로젝트, 2026.02 ~ 2026.04 개인 리팩토링</dd><dt>팀</dt><dd>9인 팀, 백엔드 4인</dd><dt>맡은 일</dt><dd>얼굴 인증, 참석 기록과 조회, 실시간 참석자 수. 아래 세 가지는 개인 리팩토링 때 고친 것입니다.</dd><dt>기술</dt><dd>Java, Spring Boot, PostgreSQL, Redis, SSE, AWS Rekognition</dd><dt>링크</dt><dd><a href="https://github.com/sukangpunch/mask-pass">리팩토링 저장소</a>, <a href="https://github.com/goorm-6zo/back">팀 저장소</a></dd></dl></div></header>
+<main class="wrap">
+<section class="case" id="socket"><h2>새로고침할 때마다 서버에 쌓이던 끊긴 연결을 27개에서 0개로 줄였습니다</h2>
+<dl><dt>문제</dt><dd>운영자가 참석자 수 화면을 새로고침하면 끊긴 연결이 서버에 남았고, 반복하면 서버가 멈췄습니다. 참석자 수가 바뀔 때만 데이터를 보내서, 서버는 연결이 끊긴 것을 바로 알지 못했습니다.</dd><dt>한 일</dt><dd>먼저 대기 시간을 줄여 봤지만 연결은 바로 정리되지 않았습니다. 그래서 화면을 떠날 때 브라우저가 해제를 요청하고, 서버가 바로 연결을 닫게 바꿨습니다. 요청 없이 끊긴 연결은 주기적으로 신호를 보내 찾아냅니다.</dd></dl>
+<figure><div class="bars"><p>서버에 남은 끊긴 연결</p><div><span>전, 10회</span><i style="--w:100%"></i><b>27개</b></div><div class="on"><span>후, 50회</span><i style="--w:0%"></i><b>0개</b></div></div><figcaption>배포 서버에서 연결을 직접 센 값입니다. 고치기 전은 새로고침 약 10회, 고친 뒤는 약 50회를 한 다음입니다.</figcaption></figure></section>
+<section class="case" id="async"><h2>얼굴 인증 500건의 후처리가 끝나는 시간을 6.0초에서 1.3초로 줄였습니다</h2>
+<dl><dt>문제</dt><dd>얼굴 인증이 끝나도 참석자 수 반영, 화면 전송, DB 저장이 차례로 끝나야 응답이 나갔습니다. 빨리 입장하는 것이 중요한 서비스인데, 방문자가 후처리까지 기다려야 했습니다.</dd><dt>한 일</dt><dd>인증이 끝나면 바로 응답하고, 후처리는 전용 스레드 풀에서 따로 처리하게 했습니다. 스레드가 바뀌어도 한 요청의 로그를 이어서 볼 수 있도록 요청 ID도 함께 넘겼습니다.</dd></dl>
+<figure><div class="bars"><p>인증 500건의 후처리가 모두 끝나는 시간</p><div><span>전</span><i style="--w:100%"></i><b>6.0초</b></div><div class="on"><span>후</span><i style="--w:22%"></i><b>1.3초</b></div></div><figcaption>로컬에서 얼굴 인증 API와 DB 조회를 가짜(Mock)로 바꾸고 후처리만 비교했습니다. 얼굴 인증 자체에 걸리는 시간은 그대로입니다.</figcaption></figure></section>
+<section class="case" id="count"><h2>저장에 실패해도 참석자 수가 어긋나지 않게 했습니다</h2>
+<dl><dt>문제</dt><dd>참석자 수는 Redis에, 참석 기록은 DB에 저장합니다. DB 저장이 실패하면 기록은 없는데 참석자 수만 1 늘었습니다. 화면 전송이 실패하면 DB 저장까지 건너뛰었습니다.</dd><dt>한 일</dt><dd>화면 전송이 실패해도 DB 저장은 계속하게 했습니다. DB 저장이 실패하면 참석자 수를 되돌리고, 실패한 기록은 큐에 보관했다가 다시 저장합니다.</dd><dt>결과</dt><dd>DB 저장 실패를 일부러 일으킨 테스트에서 참석자 수가 바로 되돌아왔고, 다시 처리한 뒤에는 정확히 맞았습니다.</dd></dl>
+<figure><ol class="flow"><li><b>DB 저장 실패</b>참석자 수만 1 늘어난 상태</li><li><b>되돌리기</b>참석자 수를 다시 1 줄임</li><li><b>실패 큐</b>참석 기록을 보관</li><li><b>다시 저장</b>60초마다 확인</li></ol><figcaption>실제 Redis를 띄우고 DB 저장만 실패하게 만든 통합 테스트 16개로 확인했습니다.</figcaption></figure></section>
+</main><footer><div class="wrap"><a href="../">첫 페이지로</a><a href="mailto:popora99@gmail.com">popora99@gmail.com</a></div></footer>
+</body></html>

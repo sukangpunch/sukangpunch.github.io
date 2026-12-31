@@ -59,9 +59,9 @@ footer{background:var(--ink);color:#fff;padding:44px 0}footer .wrap{display:flex
 <main>
 <section class="wrap sec" id="skills"><h2 class="t">핵심 역량</h2><div class="can">
 <a href="#ai"><h3>AI 결과 검증</h3><p>LLM이 매긴 점수를 그대로 믿지 않습니다. 정답을 만들어 비교하거나 직접 읽고 반영할지 정합니다.</p><small>이지 셀렉, 그래빗</small></a>
-<a href="ai/#approval"><h3>AI 에이전트 개발</h3><p>에이전트는 변경안만 올리고, 사람이 승인한 것만 코드가 실행하게 만들었습니다.</p><small>미니 ERP/MES</small></a>
+<a href="easyselect/#reco"><h3>사용자 의견을 기능으로</h3><p>실제 부부에게서 1점을 준 사진이 또 추천된다는 말을 들었습니다. 운영 데이터로 확인하고, 별점을 AI 추천에 반영했습니다.</p><small>이지 셀렉</small></a>
 <a href="gravit/#ranking"><h3>DB와 서버 성능</h3><p>100만 명 테스트에서 랭킹 조회 시간을 <b>984ms에서 4.0ms</b>로 줄였습니다.</p><small>그래빗, 로컬 서버에서 측정</small></a>
-<a href="#projects"><h3>장애 대응과 운영</h3><p>배포 중 실패하던 요청을 <b>39~42%에서 0%</b>로 줄였습니다. 저장에 실패한 기록은 큐에 모아 다시 처리하게 했습니다.</p><small>이지 셀렉 개발 서버에서 측정, 마패 통합 테스트로 확인</small></a>
+<a href="gravit/#alert"><h3>장애 대응과 운영</h3><p>LLM 서버가 멈춘 것을 4일간 몰랐던 뒤로, 15분마다 점검해 디스코드로 알림을 받게 했습니다. 서버가 막히면 이 점검도 함께 멈춘다는 것을 겪고, 서버 밖에서도 확인하게 했습니다.</p><small>그래빗</small></a>
 </div></section>
 <section class="wrap sec" id="ai"><h2 class="t">AI 활용</h2><p class="lead">AI에 무엇을 맡겼고, 그 결과를 어떻게 확인했는지 네 가지로 정리했습니다.</p><div class="look">
 <a href="ai/#folder"><div class="v" aria-hidden="true"><div class="cutline"><img src="easyselect/img/w-58.jpg" alt=""><img src="easyselect/img/w-83.jpg" alt=""><i></i><img src="easyselect/img/g-189.jpg" alt=""><img src="easyselect/img/g-138.jpg" alt=""><i></i><img src="easyselect/img/b-22.jpg" alt=""><img src="easyselect/img/b-47.jpg" alt=""></div><div class="cap"><span>잘못 섞인 사진</span><b>12.7% → 약 1%</b></div></div><div class="c"><small>이지 셀렉</small><h3>촬영이 멈춘 곳에서 사진을 자르고, LLM에는 같은 배경을 합치는 일만 맡겼습니다</h3><b>정답과 비교하며 고친 과정 보기 →</b></div></a>
@@ -72,7 +72,7 @@ footer{background:var(--ink);color:#fff;padding:44px 0}footer .wrap{display:flex
 <div class="work" id="projects"><div class="wrap"><h2 class="t">프로젝트</h2>
 <section class="proj" id="p-easyselect"><div><h3>이지 셀렉</h3><p>웨딩 사진 수천 장을 컨셉별 폴더로 나누고, 부부가 함께 고르는 서비스입니다.</p><p class="meta">2026년, 3인 팀, 팀장<br>백엔드와 AI 분석 파이프라인 개발</p><a class="all" href="easyselect/">자세히 보기</a><a class="all" href="/easyselect-demo/">체험판</a></div>
 <div class="film"><video src="easyselect/img/demo.mp4" poster="img/easyselect.jpg" controls playsinline preload="none" aria-label="이지 셀렉 시연 영상 72초. 소리는 없다."></video><button type="button" hidden>시연 영상 보기, 72초</button></div>
-<div class="wide"><a class="row" href="easyselect/#folder"><span>컨셉 폴더에 잘못 섞인 사진</span><b>12.7% → 약 1%</b></a><a class="row" href="easyselect/#upload"><span>7,189장 업로드 시간</span><b>63.5분 → 4분 37초</b></a><a class="row" href="easyselect/#db"><span>사진 7만 장을 겹쳐 올릴 때 실패한 분석</span><b>2~3.5% → 0%</b></a><a class="row" href="easyselect/#deploy"><span>서버를 배포하는 동안 실패한 요청</span><b>39~42% → 0%</b></a></div></section>
+<div class="wide"><a class="row" href="easyselect/#folder"><span>컨셉 폴더에 잘못 섞인 사진</span><b>12.7% → 약 1%</b></a><a class="row" href="easyselect/#upload"><span>7,189장 업로드 시간</span><b>63.5분 → 4분 37초</b></a><a class="row" href="easyselect/#db"><span>사진 7만 장을 겹쳐 올릴 때 실패한 분석</span><b>2~3.5% → 0%</b></a></div></section>
 <section class="proj" id="p-gravit"><div><h3>그래빗</h3><p>CS 지식을 하루 10분씩 학습하고 리그로 겨루는 서비스입니다.</p><p class="meta">2025년부터 운영 중, 11인 팀<br>백엔드 개발</p><a class="all" href="gravit/">자세히 보기</a></div>
 <figure class="shot"><img src="img/gravit.jpg" width="1120" height="630" loading="lazy" alt="그래빗 소개 그림. CS 지식을 게임처럼 재밌게"></figure>
 <div class="wide"><a class="row" href="ai/#content"><span>LLM으로 학습 문제 6,646개를 점검</span><b>2,195개 수정</b></a><a class="row" href="ai/#team"><span>PM이 손으로 만들던 회의록 초안을 자동 작성</span><b>매주 실행</b></a><a class="row" href="gravit/#ranking"><span>100만 명 테스트에서 랭킹 조회 시간(p95)</span><b>984ms → 4.0ms</b></a><a class="row" href="gravit/#search"><span>10만 명 테스트에서 친구 검색이 1초에 처리하는 요청</span><b>239건 → 1,260건</b></a></div></section>

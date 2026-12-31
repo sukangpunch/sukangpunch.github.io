@@ -54,10 +54,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}video{display:block;wi
 <dt>함께 고르기</dt><dd>초대 링크로 배우자를 부르고, 공유 링크로 하객의 의견을 받는 기능 개발</dd>
 <dt>로그인</dt><dd>구글, 카카오 로그인 개발</dd>
 <dt>인프라</dt><dd>AI 분석 서버, GPU 서버, 사진 저장소를 Terraform으로 구성하고, 분석이 실패하면 디스코드로 알리게 함</dd></dl></section>
-<section class="case" id="arch"><h2>문제를 하나씩 풀면서 지금의 구조가 됐습니다</h2>
+<section class="case" id="arch"><h2>서비스 전체 구조</h2>
 <figure><div class="wide" tabindex="0"><img src="img/arch.png" width="2880" height="1440" loading="lazy" alt="이지 셀렉 서비스 구조. 사용자의 요청은 로드밸런서를 거쳐 서버 두 대로 나뉘고, 사진은 CDN에서 받는다. 올린 사진은 S3에 저장되고, Lambda가 임베딩을 만들어 큐에 모은 뒤 DB에 저장한다. 다른 Lambda가 유사한 사진을 묶고 Claude가 배경별로 합쳐 이름을 짓는다. 추천에 쓸 점수는 GPU 서버가 계산한다. 배포할 때 약 43초 끊기던 것이 0초, 사진 목록 응답이 5.1~5.3초에서 0.08초가 됐다"></div><figcaption>빨간 원은 그 구성을 넣게 된 문제이고, 초록 숫자는 고친 뒤의 값입니다. 운영을 종료하기 전 마지막 구성입니다.</figcaption></figure>
 <a class="try" href="motion/">움직이는 그림으로 보기, 1분</a></section>
-<section class="case" id="flow"><h2>사진을 올리면 폴더가 만들어지기까지</h2>
+<section class="case" id="flow"><h2>사진 수천 장이 배경별 폴더로 나뉘는 과정</h2>
 <figure><div class="wide" tabindex="0"><div class="pin"><img src="img/pipeline.png" width="1920" height="1060" loading="lazy" alt="AI 컨셉 분류 파이프라인. 사진을 S3에 올리면 Lambda가 DINOv3로 분석하고, 결과를 SQS에 모아 DB에 저장한다. 저장이 끝나면 Lambda가 유사한 사진을 묶고, Claude가 배경별로 합쳐 이름을 짓는다. 추천에 쓸 점수는 GPU에서 따로 계산한다"><span aria-hidden="true"><i class="q" style="left:4.4%;top:20.8%">Q1</i><i class="q" style="left:21.7%;top:75.5%">Q2</i><i class="q" style="left:38.8%;top:75.5%">Q2</i><i class="q" style="left:55.4%;top:57%">Q3</i><i class="q" style="left:71.7%;top:50.9%">Q3</i><i class="q" style="left:87.3%;top:50.9%">Q4</i></span></div></div><figcaption>검은 번호는 만들면서 고민한 곳입니다. Q1~Q3은 누르면 자세한 설명으로 이동합니다.</figcaption></figure>
 <ul class="qs"><li><a href="#upload"><i class="q">Q1</i><span><b>수천 장을 어떻게 빨리 올릴까?</b>브라우저에서 사진을 줄여 올립니다. 7,189장 업로드가 63.5분에서 4분 37초로 줄었습니다.</span></a></li><li><a href="#db"><i class="q">Q2</i><span><b>사진이 몰려도 저장에 실패하지 않으려면?</b>결과를 큐에 모아 Lambda 2개만 DB에 저장합니다. 실패한 분석이 2~3.5%에서 0%가 됐습니다.</span></a></li><li><a href="#folder"><i class="q">Q3</i><span><b>배경이 다른 사진이 섞이지 않게 하려면?</b>촬영 시각으로 자르고, Claude가 배경이 같은 묶음을 합칩니다. 잘못 섞인 사진이 12.7%에서 약 1%로 줄었습니다.</span></a></li><li><div><i class="q">Q4</i><span><b>폴더를 더 빨리 보여 주려면?</b>추천에 쓸 점수를 기다리지 않습니다. 점수는 GPU에서 따로 계산합니다.</span></div></li></ul></section>
 <section class="case" id="folder"><h2>폴더에 잘못 섞인 사진을 <span style="white-space:nowrap">12.7%에서</span> 약 1%로 줄였습니다</h2>

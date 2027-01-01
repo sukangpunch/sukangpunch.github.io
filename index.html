@@ -62,7 +62,7 @@ footer{background:var(--ink);color:#fff;padding:44px 0}footer .wrap{display:flex
 <a href="ai/#folder"><h3>AI 결과 검증</h3><b class="n">12.7% → 약 1%</b><p>갤러리 3곳의 정답을 직접 만들어 비교하며, 폴더에 잘못 섞인 사진을 줄였습니다.</p><small>자세히 보기 →</small></a>
 <a href="mini-erp/#tools"><h3>데이터 설계</h3><b class="n">도구 14개</b><p>데이터를 ERP와 MES로 나누고, AI 에이전트는 DB 대신 이 도구로만 조회하고 변경하게 했습니다.</p><small>자세히 보기 →</small></a>
 <a href="gravit/#ranking"><h3>DB와 서버 성능</h3><b class="n">984ms → 4.0ms</b><p>볼 때마다 순위를 다시 계산하던 랭킹 조회를 Redis로 옮겼습니다. 로컬에서 사용자 100만 명으로 쟀습니다.</p><small>자세히 보기 →</small></a>
-<a href="gravit/#alert"><h3>장애 대응과 운영</h3><b class="n">15분마다 점검</b><p>LLM 서버가 멈춘 것을 4일간 아무도 몰랐던 뒤로, 자동으로 점검해 디스코드로 알리게 했습니다.</p><small>자세히 보기 →</small></a>
+<a href="gravit/#alert"><h3>장애 대응과 운영</h3><b class="n">신호 30분 끊기면 알림</b><p>서버가 멈추면 그 안의 점검도 함께 멈춥니다. 그래서 15분마다 서버 밖으로 신호를 보내고, 신호가 끊기면 밖에서 디스코드로 알리게 했습니다.</p><small>자세히 보기 →</small></a>
 </div></section>
 <section class="wrap sec" id="ai"><h2 class="t">AI 활용</h2><p class="lead">AI에 무엇을 맡겼고, 그 결과를 어떻게 확인했는지 네 가지로 정리했습니다.</p><div class="look">
 <a href="ai/#folder"><div class="v" aria-hidden="true"><div class="cutline"><img src="easyselect/img/w-58.jpg" alt=""><img src="easyselect/img/w-83.jpg" alt=""><i></i><img src="easyselect/img/g-189.jpg" alt=""><img src="easyselect/img/g-138.jpg" alt=""><i></i><img src="easyselect/img/b-22.jpg" alt=""><img src="easyselect/img/b-47.jpg" alt=""></div><div class="cap"><span>잘못 섞인 사진</span><b>12.7% → 약 1%</b></div></div><div class="c"><small>이지 셀렉</small><h3>촬영이 멈춘 곳에서 사진을 자르고, LLM에는 같은 배경을 합치는 일만 맡겼습니다</h3><b>정답과 비교하며 고친 과정 보기 →</b></div></a>

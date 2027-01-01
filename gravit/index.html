@@ -42,13 +42,13 @@ footer{background:var(--ink);color:#fff;padding:44px 0}footer .wrap{display:flex
 @media(max-width:700px){.lab{margin-inline:calc(-1*max(5vw,20px));border-radius:0;padding:20px max(5vw,20px)}.lab .msg{min-height:4.8em}.lab .pill{flex-wrap:wrap;border-radius:26px}.lab .pill button{padding:8px 14px;font-size:14.5px}.read{grid-auto-flow:row;gap:12px}.net text{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.fl,.net .sig,.net .hold{animation:none!important}.net .hold{fill:#ff8a7d}}
 /*/lab*/
-/*toc*/.side,.toc{display:none}.side ul,.toc ul{list-style:none;margin:0;padding:0}.side a,.toc nav a{display:block;text-decoration:none}
+.try{display:inline-block;margin-top:28px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none}/*toc*/.side,.toc{display:none}.side ul,.toc ul{list-style:none;margin:0;padding:0}.side a,.toc nav a{display:block;text-decoration:none}
 @media(min-width:900px){body{display:grid;grid-template-columns:clamp(224px,19vw,272px) minmax(0,1fr)}.page .top,.page .index{display:none}.page .hi{padding-top:72px}.ba{margin-inline:0}
 .side{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;padding:36px 16px 32px clamp(12px,2.2vw,32px);border-right:1px solid var(--line);font-size:16px;line-height:1.5}.side a{border-radius:8px;padding:8px 12px}.side a:hover{text-decoration:underline}.side .back{font-size:15px;color:var(--sub)}.side>b{font-size:23px;letter-spacing:-.03em;color:var(--ink);padding-left:12px;margin-top:22px}.side nav{margin-top:18px}.side li>span{display:block;padding:8px 12px 4px}.side li li a{padding:6px 12px;font-size:15px;color:var(--sub)}.side li ul{margin:2px 0 6px 12px;padding-left:6px;border-left:1px solid var(--line)}.side a[aria-current]{background:#f1f1f0;color:var(--ink);font-weight:650}}
 @media(min-width:900px) and (max-width:1199px){.hi{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr);background-image:none}.ba svg+svg{border-top:1px solid var(--line);padding-top:20px}.pin .q{width:26px;height:26px;font-size:12px}}
 @media(max-width:899px){html{scroll-padding-top:68px}.toc{display:block;position:sticky;top:0;z-index:5;background:#fff;border-block:1px solid var(--line)}.toc summary{display:flex;align-items:center;gap:12px;height:52px;padding:0 max(5vw,20px);cursor:pointer;list-style:none;font-size:16px;color:var(--ink)}.toc summary::-webkit-details-marker{display:none}.toc summary b{font-weight:650}.toc summary span{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toc summary::after{content:"";flex:none;margin:-4px 3px 0 auto;width:8px;height:8px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;rotate:45deg}.toc[open] summary::after{rotate:225deg;margin-top:5px}.toc nav{position:absolute;inset:100% 0 auto;max-height:calc(100vh - 53px);max-height:calc(100dvh - 53px);overflow-y:auto;background:#fff;border-bottom:1px solid var(--ink);padding:6px max(5vw,20px) 18px}.toc nav a{padding:10px 0;font-size:16.5px;line-height:1.5}.toc li>span{display:block;padding:10px 0 2px;font-size:14.5px;color:var(--sub)}.toc a[aria-current]{color:var(--ink);font-weight:650}}
 /*/toc*/
-.try{display:inline-block;margin-top:28px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none}</style></head><body>
+</style></head><body>
 <aside class="side"><a class="back" href="../">← 강형준 포트폴리오</a><b>그래빗</b><nav aria-label="목차"><ul><li><a href="#intro">소개</a></li><li><a href="#work">맡은 일</a></li><li><a href="#arch">서비스 전체 구조</a></li><li><span>해결한 문제</span><ul><li><a href="#ranking">랭킹 조회 속도</a></li><li><a href="#search">친구 검색 처리량</a></li><li><a href="#retry">레슨 제출 보호</a></li><li><a href="#redis">Redis 장애 대응</a></li><li><a href="#alert">서버 밖 장애 알림</a></li></ul></li></ul></nav></aside>
 <div class="page">
 <header class="wrap" id="intro"><div class="top"><a href="../">← 강형준 포트폴리오</a></div>
@@ -61,6 +61,7 @@ footer{background:var(--ink);color:#fff;padding:44px 0}footer .wrap{display:flex
 <dt>리그 시즌</dt><dd>시즌이 끝나면 순위를 기록하고 점수를 조정해 다음 시즌을 자동으로 여는 기능 개발</dd>
 <dt>친구와 소식</dt><dd>팔로우, 추천 친구, 친구 활동 피드, 알림함 개발</dd>
 <dt>AI 면접 채점</dt><dd>면접 답변을 LLM이 채점하도록 연결하고, LLM이 응답하지 않아도 오래 기다리지 않게 개선</dd>
+<dt>학습 콘텐츠</dt><dd>학습 문제, 개념노트, 면접 질문을 LLM으로 만들고 검사하는 하네스 개선, <a href="../ai/#content">AI 활용에서 보기</a></dd>
 <dt>서비스 지표</dt><dd>서비스 지표를 디스코드로 정기 보고하고, LLM이 요약을 덧붙이는 기능 개발</dd>
 <dt>배포와 모니터링</dt><dd>문제가 생기면 이전 버전을 골라 되돌리는 배포 기능, 느린 API를 찾는 로그, LLM 서버 점검과 알림 개발</dd></dl></section>
 <section class="case" id="arch"><h2>서비스 전체 구조</h2>

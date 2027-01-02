@@ -143,7 +143,7 @@ const fs=[...$('#faces').children],smile=on=>{const v=e=>on?(+e.dataset.w>.5?0:1
 $('#smode').onclick=e=>{const b=e.target.closest('button');if(b)smile(+b.dataset.v)};smile(0);
 // 사진 주소: 사진마다 서명, 캐시, CDN 고정 주소
 const tx=(x,y,t,c='',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`,ln=(d,c,w='')=>`<path class="rail" stroke="${c}" d="${d}"/><path class="fl ${w}" stroke="${c}" d="${d}"/>`;
-const C=[['목록을 열 때마다 서버가 사진 200장에 하나씩 서명합니다.','5.1~5.3초','99%','본 사진 전부','사진 목록 응답 시간','서버 CPU'],['서명 주소는 12분마다 갈아 끼워야 합니다. 만료가 몰리면 캐시 항목이 한꺼번에 밀려나고(eviction), 다시 서명하려는 요청이 충돌합니다. 서버가 2대면 캐시도 서버마다 따로라 같은 서명을 중복해 들고 있어, 한쪽에서 밀려나면 다른 쪽에 있어도 다시 서명합니다. 주소가 바뀌어 브라우저도 본 사진을 또 받습니다.','49~81%','서버마다 따로','본 사진 전부','운영 캐시 적중률','서버 2대의 캐시'],['서버는 갤러리마다 쿠키 하나만 만듭니다. 사진 주소가 그대로라 다시 받지 않습니다.','0.08초','18~20%','0장','사진 목록 응답 시간','서버 CPU']];
+const C=[['목록을 열 때마다 서버가 사진 200장에 하나씩 서명합니다.','5.1~5.3초','99%','본 사진 전부','사진 목록 응답 시간','서버 CPU'],['서명 주소는 12분마다 갈아 끼워야 합니다. 만료가 몰리면 캐시 항목이 한꺼번에 밀려나고(eviction), 다시 서명하려는 요청이 충돌합니다. 서버가 2대면 캐시도 서버마다 따로라 같은 서명을 중복해 들고 있어, 한쪽에서 밀려나면 다른 쪽에 있어도 다시 서명합니다. 주소가 바뀌어 브라우저도 본 사진을 또 받습니다.','','서버마다 따로','본 사진 전부','','서버 2대의 캐시'],['서버는 갤러리마다 쿠키 하나만 만듭니다. 사진 주소가 그대로라 다시 받지 않습니다.','0.08초','18~20%','0장','사진 목록 응답 시간','서버 CPU']];
 function addr(k){const R='#ff8a7d',Wt='#fff';let g=bx(8,96,130,108,'브라우저')+bx(430,14,282,112,'',k?'#323232':'#5a2f2c')+bx(430,186,282,100,'');
  g+=tx(446,42,'서버','','start')+tx(446,216,k==2?'CDN':'저장소(S3)','','start');
  if(k==0)g+=tx(696,42,'서명 200번','','end')+Array.from({length:200},(_,i)=>`<rect class="sig" style="animation-delay:${(i*.007).toFixed(2)}s" x="${446+i%40*6.3}" y="${56+(i/40|0)*12}" width="4.6" height="9" rx="1"/>`).join('');
@@ -152,7 +152,7 @@ function addr(k){const R='#ff8a7d',Wt='#fff';let g=bx(8,96,130,108,'브라우저
  g+=tx(571,256,k==2?'바뀌지 않는 주소':'12분마다 바뀌는 주소','s');
  g+=ln('M430 70C300 70 270 126 138 126',k==0?R:Wt)+ln('M430 236C300 236 270 174 138 174',k==2?Wt:R,k==2?'':'w');
  g+=tx(270,58,k==2?'쿠키 1개':'서명한 주소 200개')+tx(270,262,k==2?'처음 볼 때만 받음':'본 사진도 또 받음');
- $('#cnet').innerHTML=g;$('#cmsg').textContent=C[k][0];[1,2,3].forEach(i=>$('#c'+i).textContent=C[k][i]);$('#cl1').textContent=C[k][4];$('#cl2').textContent=C[k][5];press('#cmode',k)}
+ $('#cnet').innerHTML=g;$('#cmsg').textContent=C[k][0];[1,2,3].forEach(i=>$('#c'+i).textContent=C[k][i]);$('#cl1').textContent=C[k][4];$('#cl2').textContent=C[k][5];$('#c1').parentElement.style.display=k==1?'none':'';press('#cmode',k)}
 $('#cmode').onclick=e=>{const b=e.target.closest('button');if(b)addr(+b.dataset.v)};addr(0);
 }</script><script id="toc-js">{const S=[...document.querySelectorAll('.side nav a')],D=document.querySelector('.toc'),M=D?[...D.querySelectorAll('nav a')]:[],now=D&&D.querySelector('summary span'),T=S.map(a=>document.querySelector(a.hash));let q=0,pin=-1;
 const f=()=>{q=0;let n=0;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<=innerHeight*.3)n=i});if(scrollY<40)n=0;else if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=T.length-1;if(pin>=0)n=pin;for(const L of[S,M])L.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(now)now.textContent=n?S[n].textContent:''};

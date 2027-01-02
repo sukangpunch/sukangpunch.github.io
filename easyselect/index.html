@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}video{display:block;wi
 <main class="wrap">
 <section class="work" id="work"><h2>맡은 일</h2><dl>
 <dt>AI 컨셉 사진 분류</dt><dd>사진을 올리면 Lambda가 나눠 분석하고, 촬영 시각으로 장면을 나눠 Claude가 배경별로 합쳐 컨셉 폴더를 만드는 파이프라인 개발</dd>
-<dt>사진 추천</dt><dd>연속으로 찍어 거의 같은 사진은 하나로 묶고, 품질 점수가 가장 높은 한 장을 추천하는 기능 개발. 점수는 작업할 때만 켜는 GPU 서버에서 따로 계산하고, 부부가 준 별점도 반영함</dd>
+<dt>사진 추천</dt><dd>ARNIQA 화질 점수와 CLIP·LAION 미학 점수를 기준으로 삼고, 연사로 묶은 비슷한 사진 안에서는 눈·웃음 점수로 한 장을 고르는 기능 개발. 부부가 4~5점 준 사진과 닮은 사진은 올리고 1점 사진은 제외함</dd>
 <dt>보정 요청</dt><dd>부부가 쓴 보정 요청을 LLM이 사진과 함께 보고, 작가가 알아보기 쉽게 다듬는 기능 개발</dd>
 <dt>폴더 정리</dt><dd>AI가 만든 폴더의 이름을 바꾸거나 합치고, 합친 폴더를 되돌리는 기능 개발</dd>
 <dt>함께 고르기</dt><dd>초대 링크로 배우자를 부르고, 공유 링크로 하객의 의견을 받는 기능 개발</dd>

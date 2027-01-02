@@ -64,12 +64,14 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}video{display:block;wi
 <details class="toc"><summary><b>목차</b><span></span></summary><nav aria-label="목차"><ul><li><a href="#intro">소개</a></li><li><a href="#work">맡은 일</a></li><li><a href="#arch">서비스 전체 구조</a></li><li><a href="#flow">폴더로 나뉘는 과정</a></li><li><span>해결한 문제</span><ul><li><a href="#folder">폴더 분류 정확도</a></li><li><a href="#reco">반복되던 추천 사진</a></li><li><a href="#face">웃는 얼굴 인식</a></li><li><a href="#upload">업로드 시간</a></li><li><a href="#db">사진 분석 실패</a></li><li><a href="#cdn">사진 목록 응답</a></li><li><a href="#system">그 밖의 개선</a></li></ul></li></ul></nav></details>
 <main class="wrap">
 <section class="work" id="work"><h2>맡은 일</h2><dl>
-<dt>AI 분석</dt><dd>사진을 올리면 분석부터 폴더 만들기까지 이어서 처리하고, 실패한 사진은 다시 분석하는 서버 개발</dd>
+<dt>AI 컨셉 사진 분류</dt><dd>사진을 올리면 Lambda가 나눠 분석하고, 촬영 시각으로 장면을 나눠 Claude가 배경별로 합쳐 컨셉 폴더를 만드는 파이프라인 개발. 실패한 사진은 다시 분석하게 함</dd>
+<dt>사진 추천</dt><dd>연속으로 찍어 거의 같은 사진은 하나로 묶고, 품질 점수가 가장 높은 한 장을 추천하는 기능 개발. 점수는 작업할 때만 켜는 GPU 서버에서 따로 계산하고, 부부가 준 별점도 반영함</dd>
 <dt>보정 요청</dt><dd>부부가 쓴 보정 요청을 LLM이 사진과 함께 보고, 작가가 알아보기 쉽게 다듬는 기능 개발</dd>
 <dt>폴더 정리</dt><dd>AI가 만든 폴더의 이름을 바꾸거나 합치고, 합친 폴더를 되돌리는 기능 개발</dd>
 <dt>함께 고르기</dt><dd>초대 링크로 배우자를 부르고, 공유 링크로 하객의 의견을 받는 기능 개발</dd>
 <dt>로그인</dt><dd>구글, 카카오 로그인 개발</dd>
-<dt>인프라</dt><dd>AI 분석 서버, GPU 서버, 사진 저장소를 Terraform으로 구성하고, 분석이 실패하면 디스코드로 알리게 함</dd></dl></section>
+<dt>인프라</dt><dd>AI 분류 서버, GPU 서버, 사진 저장소를 Terraform으로 구성하고, 분석이 실패하면 디스코드로 알리게 함</dd>
+<dt>팀 운영</dt><dd>3인 팀 팀장으로 사진작가 인터뷰를 준비하고 진행함</dd></dl></section>
 <section class="case" id="arch"><h2>서비스 전체 구조</h2>
 <figure><div class="wide" tabindex="0"><img src="img/arch.png" width="2880" height="1440" loading="lazy" alt="이지 셀렉 서비스 구조. 사용자의 요청은 로드밸런서를 거쳐 서버 두 대로 나뉘고, 사진은 CDN에서 받는다. 올린 사진은 S3에 저장되고, Lambda가 임베딩을 만들어 큐에 모은 뒤 DB에 저장한다. 다른 Lambda가 유사한 사진을 묶고 Claude가 배경별로 합쳐 이름을 짓는다. 추천에 쓸 점수는 GPU 서버가 계산한다. 배포할 때 약 43초 끊기던 것이 0초, 사진 목록 응답이 5.1~5.3초에서 0.08초가 됐다"></div><figcaption>빨간 원은 그 구성을 넣게 된 문제이고, 초록 숫자는 고친 뒤의 값입니다. 운영을 종료하기 전 마지막 구성입니다.</figcaption></figure>
 <a class="try" href="motion/">움직이는 그림으로 보기, 1분</a></section>
